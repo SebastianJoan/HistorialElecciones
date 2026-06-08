@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Influencer {
+  id          String   @id @default(cuid())
+  nombre      String
+  descripcion String?
+  imagen      String?
+  candidato   String
+  twitter     String?
+  instagram   String?
+  tiktok      String?
+  youtube     String?
+  facebook    String?
+  otraRed     String?
+  createdAt   DateTime @default(now())
+}
