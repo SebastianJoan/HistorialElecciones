@@ -5,16 +5,11 @@ type ParsedSocial = { service: string; username: string };
 
 function parseSocialUrl(raw: string): ParsedSocial | null {
   let parsed: URL;
-  try {
-    parsed = new URL(raw);
-  } catch {
-    return null;
-  }
+  try { parsed = new URL(raw); } catch { return null; }
 
   const host = parsed.hostname.replace(/^www\./, "");
   const parts = parsed.pathname.split("/").filter(Boolean);
   if (parts.length === 0) return null;
-
   const user = parts[0].replace(/^@/, "");
   if (!user) return null;
 
@@ -23,7 +18,6 @@ function parseSocialUrl(raw: string): ParsedSocial | null {
   if (host === "tiktok.com") return { service: "tiktok", username: user };
   if (host === "youtube.com") return { service: "youtube", username: user };
   if (host === "facebook.com") return { service: "facebook", username: user };
-
   return null;
 }
 
@@ -40,7 +34,6 @@ export async function GET(req: NextRequest) {
   }
 
   const avatarUrl = `https://unavatar.io/${social.service}/${social.username}`;
-
   let response: Response;
   try {
     response = await fetch(avatarUrl, { redirect: "follow" });
@@ -58,7 +51,6 @@ export async function GET(req: NextRequest) {
   const contentType = response.headers.get("content-type") ?? "image/jpeg";
   const ext = contentType.includes("png") ? "png" : contentType.includes("webp") ? "webp" : "jpg";
   const filename = `avatars/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-
   const blob = await put(filename, response.body!, { access: "public", contentType });
 
   return NextResponse.json({ url: blob.url });

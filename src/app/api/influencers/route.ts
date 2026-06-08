@@ -15,7 +15,6 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-
   const { nombre, descripcion, imagen, candidato, twitter, instagram, tiktok, youtube, facebook, otraRed } = body;
 
   if (!nombre || !candidato) {
